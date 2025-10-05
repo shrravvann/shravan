@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PET 3D Printing Recycling</title>
+  <style>
+    :root{
+      --bg:#1a0f0f;
+      --panel:#2b0f10;
+      --accent:#e03b3b;
+      --accent-2:#ff6b6b;
+      --muted:#f4dddd;
+      --card:#2f1a1a;
+      --glass: rgba(255,255,255,0.03);
+      --maxw:800px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Segoe UI Mono', monospace;
+      --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:var(--sans);background:linear-gradient(180deg,var(--bg),#100606);color:var(--muted);-webkit-font-smoothing:antialiased}
+    header{padding:20px 16px;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;align-items:center;gap:16px}
+    .logo{width:50px;height:50px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;color:white}
+    .container{max-width:var(--maxw);margin:28px auto;padding:16px}
+    h1{margin:0 0 6px 0;font-size:22px}
+    p.lead{margin:0;color:rgba(244,221,221,0.9)}
+    .card{background:linear-gradient(180deg,var(--panel),var(--card));padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.03);margin-top:20px}
+    h2{color:white;margin-top:0}
+    ul{line-height:1.6;margin-left:20px}
+    li{margin-bottom:6px}
+    .muted{color:rgba(244,221,221,0.7)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">PET</div>
+    <div>
+      <h1>PET Plastic & 3D Printing Recycling</h1>
+      <p class="lead">Overview of PET plastic properties and its use in recycled 3D printing applications.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <h2>About PET Plastic</h2>
+      <ul>
+        <li><strong>Full Name:</strong> Polyethylene Terephthalate (PET)</li>
+        <li><strong>Properties:</strong> Lightweight, strong, chemically resistant, semi-crystalline, recyclable</li>
+        <li><strong>Common Uses:</strong> Beverage bottles, food containers, packaging, polyester fibers</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Recycling PET for 3D Printing</h2>
+      <ul>
+        <li>Collect, sort, wash, dry, and shred PET bottles or packaging</li>
+        <li>Feed shredded PET into pellet-fed screw extruder 3D printer (FGF) or re-pelletize for consistency</li>
+        <li>Allows creation of functional parts, tools, and structural components while promoting sustainability</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Applications</h2>
+      <ul>
+        <li>Tools and replacement components: brackets, handles, housings</li>
+        <li>Large-format prints: containers, structural items, fixtures</li>
+        <li>Educational & prototyping: low-cost material for experiments and training</li>
+      </ul>
+    </div>
+
+  </main>
+</body>
+</html>

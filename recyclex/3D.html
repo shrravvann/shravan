@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>rPET Recycling → Pellet 3D Printing Guide</title>
+  <style>
+    :root{
+      --bg:#1a0f0f;
+      --panel:#2b0f10;
+      --accent:#e03b3b;
+      --accent-2:#ff6b6b;
+      --muted:#f4dddd;
+      --card:#2f1a1a;
+      --glass: rgba(255,255,255,0.03);
+      --maxw:1000px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Segoe UI Mono', monospace;
+      --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:var(--sans);background:linear-gradient(180deg,var(--bg),#100606);color:var(--muted);-webkit-font-smoothing:antialiased}
+    header{padding:28px 18px;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;align-items:center;gap:18px}
+    .logo{width:56px;height:56px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;color:white}
+    .container{max-width:var(--maxw);margin:28px auto;padding:18px}
+    h1{margin:0 0 6px 0;font-size:20px}
+    p.lead{margin:0;color:rgba(244,221,221,0.9)}
+
+    .grid{display:grid;grid-template-columns:1fr 340px;gap:20px;margin-top:20px}
+    .card{background:linear-gradient(180deg,var(--panel),var(--card));padding:18px;border-radius:12px;box-shadow:0 6px 30px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .sidebar .card{position:sticky;top:30px}
+    h2{color:white;margin-top:0}
+    section + section{margin-top:14px}
+    ul{line-height:1.6}
+
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    th,td{padding:10px;border-bottom:1px solid rgba(255,255,255,0.04);text-align:left}
+    th{color:var(--accent-2)}
+
+    code{font-family:var(--mono);background:rgba(255,255,255,0.03);padding:4px 6px;border-radius:6px;color:#ffdede}
+
+    .bom{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .note{background:var(--glass);padding:10px;border-radius:8px;color:rgba(244,221,221,0.95)}
+    .cta{display:flex;gap:8px;margin-top:12px}
+    .btn{background:var(--accent);color:white;padding:10px 12px;border-radius:8px;border:none;cursor:pointer}
+    .muted{color:rgba(244,221,221,0.7)}
+
+    @media (max-width:920px){
+      .grid{grid-template-columns:1fr}
+      .sidebar{order:2}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">rPET</div>
+    <div>
+      <h1>rPET Recycling → Pellet 3D Printing Guide</h1>
+      <p class="lead">Integrated workflow, printer recommendations, processing parameters and safety considerations for recycled PET (rPET) using pellet-extrusion (FGF) systems.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h2>Overview</h2>
+          <p>This document consolidates a practical, hands-on guide for converting collected PET waste into printed parts using a pellet-fed screw-extrusion 3D printer (Fused Granulate Fabrication). It covers preprocessing, hardware, processing parameters, common issues, additives, quality control and a recommended prototype bill-of-materials.</p>
+
+          <section>
+            <h2>1. Why PET</h2>
+            <ul>
+              <li>PET (polyethylene terephthalate) offers good stiffness, chemical resistance and recyclability.</li>
+              <li>rPET often varies in molecular weight and moisture—proper preprocessing is essential.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>2. Preprocessing (critical)</h2>
+            <ol>
+              <li><strong>Sorting & cleaning</strong> — remove labels, caps, metal and food; rinse thoroughly.</li>
+              <li><strong>Shredding</strong> — uniform flakes reduce extrusion issues.</li>
+              <li><strong>Drying</strong> — PET is hygroscopic. Dry flakes/pellets at <code>80–120 °C</code> for 4–6 hours or use a desiccant dryer.</li>
+              <li><strong>Pelletizing (optional)</strong> — pellet feed gives most consistent extrusion.</li>
+              <li><strong>Additives (optional)</strong> — chain extenders, antioxidants or virgin PET blend can restore performance.</li>
+            </ol>
+          </section>
+
+          <section>
+            <h2>3. Recommended Printer Type</h2>
+            <p><strong>Fused Granulate Fabrication (FGF)</strong> / pellet-fed screw extruder is the preferred system. Advantages:</p>
+            <ul>
+              <li>Prints from flakes/pellets (no filament required)</li>
+              <li>Tolerates some contamination</li>
+              <li>Scales to large-format parts and structural prints</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>4. Core Subsystems</h2>
+            <ul>
+              <li>Shredder / grinder for uniform feedstock</li>
+              <li>Washer & drying oven / desiccant dryer</li>
+              <li>Melt filter / screen before screw extruder</li>
+              <li>Screw (auger) extruder head with hardened barrels/nozzle</li>
+              <li>Heated build platform and heated enclosure</li>
+              <li>Fume extraction + filtration</li>
+              <li>Monitoring: thermocouples, hopper sensors, pressure/backflow sensors</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>5. Starter Processing Parameters (baseline)</h2>
+            <table>
+              <thead>
+                <tr><th>Parameter</th><th>Starting Range</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Extruder melt temp</td><td><code>240–280 °C</code> (start ~250–265 °C)</td></tr>
+                <tr><td>Bed temperature</td><td><code>80–110 °C</code></td></tr>
+                <tr><td>Enclosure temp</td><td><code>40–70 °C</code></td></tr>
+                <tr><td>Nozzle diameter</td><td><code>0.8–1.2 mm</code></td></tr>
+                <tr><td>Layer height</td><td>~50–70% of nozzle diameter</td></tr>
+                <tr><td>Screw RPM / print speed</td><td>Low–moderate; screw RPM 5–20 rpm; linear speed ≈10–40 mm/s</td></tr>
+                <tr><td>Post-print anneal</td><td><code>80–120 °C</code> for 1–3 hours (improves crystallinity)</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section>
+            <h2>6. Print Behaviour & Troubleshooting</h2>
+            <ul>
+              <li><strong>Bubbling / foaming:</strong> moisture/hydrolysis — re-dry feedstock; consider vacuum venting on extruder.</li>
+              <li><strong>Poor inter-layer adhesion / brittleness:</strong> add chain extenders or blend with virgin PETG; increase melt temp; improve enclosure temp.</li>
+              <li><strong>Warping / curling:</strong> higher bed/enclosure temp, use adhesion aids (PEI, glue), slow cooling.</li>
+              <li><strong>Clogs / inhomogeneous extrusion:</strong> larger nozzle, better shredding, melt filter.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>7. Additives & Blends</h2>
+            <ul>
+              <li><strong>Chain extenders</strong> (multifunctional epoxies, carbodiimides) to rebuild molecular weight.</li>
+              <li><strong>Nucleating agents</strong> to control crystallization and reduce warpage.</li>
+              <li><strong>Impact modifiers / plasticizers</strong> to improve toughness.</li>
+              <li><strong>Blend with PETG or some virgin PET</strong> (10–30%) to improve flow and consistency.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>8. Quality Control</h2>
+            <ul>
+              <li>Melt flow / viscosity checks across batches.</li>
+              <li>Tensile and flex testing on printed coupons.</li>
+              <li>Visual inspection for voids, bubbles, delamination.</li>
+              <li>Moisture measurement (Karl Fischer or simpler hygrometers) when available.</li>
+              <li>Log parameters per batch for reproducibility.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>9. Safety & Environmental</h2>
+            <ul>
+              <li>Use local exhaust ventilation + activated carbon + HEPA for fumes.</li>
+              <li>Dust collection for shredding; PPE for operators.</li>
+              <li>Guard hot surfaces and molten components.</li>
+              <li>Ensure feedstock has no PVC/halogenated plastics (they produce corrosive/toxic gases).</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>10. Prototype Bill of Materials (minimal)</h2>
+            <div class="bom">
+              <div class="note">
+                <strong>Mechanical & Processing</strong>
+                <ul>
+                  <li>Granulator / shredder</li>
+                  <li>Desiccant dryer or drying oven</li>
+                  <li>Pelletizer (optional)</li>
+                  <li>Pellet screw extruder hotend (FGF retrofit kit)</li>
+                  <li>Hardened nozzle (1.0 mm)</li>
+                  <li>Large heated bed + heated enclosure</li>
+                </ul>
+              </div>
+              <div class="note">
+                <strong>Controls & Safety</strong>
+                <ul>
+                  <li>Controllers & thermocouples</li>
+                  <li>Fume extractor + filters (carbon + HEPA)</li>
+                  <li>Melt filter / mesh screens</li>
+                  <li>Spare wear parts (screws, nozzles)</li>
+                </ul>
+              </div>
+            </div>
+
+            <p class="muted">If you want vendor suggestions or a cost estimate for either a low-cost prototype or an industrial starter kit, I can prepare a BOM with prices.</p>
+          </section>
+
+          <section>
+            <h2>11. Recommended Workflow (end-to-end)</h2>
+            <ol>
+              <li>Collect & sort PET → remove non-PET and contaminants.</li>
+              <li>Wash and dry thoroughly.</li>
+              <li>Shred into flakes → optionally pelletize.</li>
+              <li>Dry again before loading the extruder.</li>
+              <li>Feed to pellet extruder and print with large nozzle.</li>
+              <li>Post-process: anneal if needed; test mechanicals.</li>
+              <li>Recycle failed prints back into shredder for closed-loop operation.</li>
+            </ol>
+          </section>
+
+         
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="card">
+          <h2>Quick Reference</h2>
+          <p><strong>Drying:</strong> 80–120 °C for 4–6 hours</p>
+          <p><strong>Melt temp:</strong> 240–280 °C (start ~250–265 °C)</p>
+          <p><strong>Nozzle:</strong> 0.8–1.2 mm</p>
+          <p><strong>Bed:</strong> 80–110 °C</p>
+
+          <h3 style="margin-top:12px">Common Issues</h3>
+          <ul>
+            <li>Moisture → bubbles</li>
+            <li>Contaminants → clogs</li>
+            <li>Warping → increase enclosure/bed temp</li>
+          </ul>
+
+          <div style="margin-top:12px" class="note">
+            <strong>Next steps</strong>
+            <p class="muted">Ask for: (A) prototype BOM with prices, (B) vendor list, or (C) test protocol + printable coupons.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h2>Contact</h2>
+          <p class="muted">If you want me to tailor this to a specific extruder model or budget tier, tell me your target budget and I will prepare a detailed parts list and parameter sheet.</p>
+          <div class="cta"><button class="btn" onclick="alert('Open the HTML source in the canvas to copy or download the file.')">Copy / Download</button></div>
+          <a href="project.html" class="btn">back</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

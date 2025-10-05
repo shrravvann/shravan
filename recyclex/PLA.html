@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PLA 3D Printing Recycling</title>
+  <style>
+    :root{
+      --bg:#1a0f0f;
+      --panel:#2b0f10;
+      --accent:#e03b3b;
+      --accent-2:#ff6b6b;
+      --muted:#f4dddd;
+      --card:#2f1a1a;
+      --glass: rgba(255,255,255,0.03);
+      --maxw:800px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Segoe UI Mono', monospace;
+      --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:var(--sans);background:linear-gradient(180deg,var(--bg),#100606);color:var(--muted);-webkit-font-smoothing:antialiased}
+    header{padding:20px 16px;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;align-items:center;gap:16px}
+    .logo{width:50px;height:50px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;color:white}
+    .container{max-width:var(--maxw);margin:28px auto;padding:16px}
+    h1{margin:0 0 6px 0;font-size:22px}
+    p.lead{margin:0;color:rgba(244,221,221,0.9)}
+    .card{background:linear-gradient(180deg,var(--panel),var(--card));padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.03);margin-top:20px}
+    h2{color:white;margin-top:0}
+    ul{line-height:1.6;margin-left:20px}
+    li{margin-bottom:6px}
+    .muted{color:rgba(244,221,221,0.7)}
+    a{color:#ff6b6b;text-decoration:none}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">PLA</div>
+    <div>
+      <h1>PLA Plastic & 3D Printing Recycling</h1>
+      <p class="lead">Overview of PLA plastic properties and its use in recycled 3D printing applications.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <h2>About PLA Plastic</h2>
+      <ul>
+        <li><strong><a href="PLA.html">PLA</a>:</strong> Polylactic Acid, biodegradable, derived from cornstarch or sugarcane</li>
+        <li><strong>Properties:</strong> Rigid, low warping, good surface finish, environmentally friendly</li>
+        <li><strong>Common Uses:</strong> 3D printing filaments, disposable cups, packaging, toys</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Recycling PLA for 3D Printing</h2>
+      <ul>
+        <li>Collect post-consumer PLA items like failed prints, cups, and packaging</li>
+        <li>Wash, dry thoroughly, and shred/pelletize for consistent feed</li>
+        <li>Use a pellet-fed extruder or filament extruder to recycle PLA into printable material</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Applications</h2>
+      <ul>
+        <li>Replacement parts, prototypes, and custom tools</li>
+        <li>Educational models and prototypes for schools or labs</li>
+        <li>Eco-friendly projects emphasizing sustainability and biodegradability</li>
+      </ul>
+    </div>
+
+  </main>
+</body>
+</html>
